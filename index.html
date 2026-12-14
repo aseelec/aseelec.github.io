@@ -6,7 +6,7 @@
     <title>Aseel Esports | نادي أصيل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +17,11 @@
         <h1>مرحباً بك في الموقع الإلكتروني الرسمي<br>لنادي أصيل للرياضات الإلكترونية</h1>
         <p class="english-text">Welcome to Aseel Esports Club Official Website</p>
         <button class="btn-main" onclick="navigateTo('screen-activities')">قدّم الآن | Apply Now</button>
+        <button class="btn-secondary" onclick="navigateTo('screen-about')">عن النادي | About the Club</button>
+        <div class="contact">
+            <span class="contact-label">تواصل معنا | Contact us</span>
+            <a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a>
+        </div>
     </div>
 
     <!-- الشاشة 2: اختيار النشاط -->
@@ -133,6 +138,10 @@
         <div class="success-icon">✓</div>
         <h2>شكراً لك!</h2>
         <p>سنكون سعداء إذا نجح انضمامك إلينا.</p>
+        <div class="contact">
+            <span class="contact-label">تابعنا | Follow us</span>
+            <a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a>
+        </div>
         <button class="btn-main" style="margin-top: 30px;" onclick="navigateTo('screen-about')">عن النادي</button>
         <button class="btn-back" onclick="navigateTo('screen-home')">العودة للرئيسية</button>
     </div>
@@ -171,10 +180,12 @@
             <h3>طموح بلا حدود</h3>
             <p>في أصيل، نؤمن بأن الرياضات الإلكترونية أكثر من مجرد ألعاب؛ إنها مساحة للتنافس والإبداع وبناء العلاقات وصناعة الإنجازات.</p>
             <p>نبدأ اليوم بخطواتنا الأولى، لكن طموحنا يتجاوز حدود البداية. نسعى إلى بناء نادٍ قادر على التطور والاستمرار وترك بصمة حقيقية في عالم الرياضات الإلكترونية.</p>
+            <h3>تواصل معنا</h3>
+            <p><a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a></p>
         </div>
-        <button class="btn-back" style="margin-top: 20px;" onclick="navigateTo('screen-success')">رجوع</button>
+        <button class="btn-back" style="margin-top: 20px;" onclick="navigateTo('screen-home')">رجوع</button>
     </div>
 
     <script src="script.js"></script>
 </body>
-                </html>
+</html>
