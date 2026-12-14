@@ -1,361 +1,191 @@
 <!DOCTYPE html>
-<html lang='ar' dir='rtl'>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0'>
-<title>Aseel Esports | نادي أصيل</title>
-<link rel='manifest' href='manifest.json'>
-<meta name='theme-color' content='#317F45'>
-<link rel='apple-touch-icon' href='logopng.png'>
-<link rel='preconnect' href='https://fonts.googleapis.com'>
-<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700&display=swap' rel='stylesheet'>
-<style>
-:root{--green:#317F45;--bg:#0a0a0a;--card:#151515;--txt:#fff;--muted:#a0a0a0;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--txt);font-family:'Cairo',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;overflow-x:hidden}
-.screen{display:none;width:100%;max-width:520px;background:var(--card);padding:32px 24px;border-radius:16px;border:1px solid #222;box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center;animation:fade .4s ease-in-out}
-.screen.active{display:block!important}
-.about-screen.active{display:flex!important;flex-direction:column;max-height:92vh}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.logo{width:100%;max-width:190px;margin-bottom:20px}
-h1,h2{font-weight:900;margin-bottom:10px;line-height:1.4}
-h1{font-size:22px}h2{font-size:20px;color:var(--green)}
-.en{font-family:'Montserrat',sans-serif;color:var(--muted);font-size:13px;margin-bottom:24px;letter-spacing:.5px}
-button{font-family:'Cairo',sans-serif;cursor:pointer;border:none;border-radius:10px;transition:.25s}
-.btn{width:100%;padding:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;margin-top:10px}
-.btn:hover{background:#245e32}
-.btn2{width:100%;padding:13px;margin-top:10px;background:transparent;color:var(--txt);font-size:15px;font-weight:700;border:2px solid #333}
-.btn2:hover{border-color:var(--green);background:#1f2a22}
-.contact{margin-top:20px;padding-top:16px;border-top:1px solid #262626;display:flex;flex-direction:column;gap:6px}
-.contact-label{color:var(--muted);font-size:13px}
-.social{color:var(--green);font-size:15px;font-weight:700;text-decoration:none;font-family:'Montserrat',sans-serif}
-.group{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-.btn-game{padding:18px;background:#1a1a1a;border:2px solid #333;color:#fff;display:flex;flex-direction:column;gap:4px}
-.btn-game span{font-size:19px;font-weight:700;font-family:'Montserrat',sans-serif}
-.btn-game small{color:var(--muted);font-size:13px}
-.btn-game:hover{border-color:var(--green);background:#1f2a22}
-form{text-align:right;margin-top:16px}
-label{display:block;margin-bottom:6px;font-size:14px;font-weight:700;color:#ddd}
-input,select,textarea{width:100%;padding:11px 13px;margin-bottom:16px;background:var(--bg);border:1px solid #333;color:#fff;border-radius:8px;font-family:'Cairo',sans-serif;font-size:15px}
-input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
-.back{background:transparent;color:var(--muted);margin-top:20px;font-size:14px;text-decoration:underline;width:100%}
-.back:hover{color:#fff}
-.ok{width:64px;height:64px;background:rgba(49,127,69,.2);color:var(--green);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:32px;margin:0 auto 16px;border:2px solid var(--green)}
-.about-content{text-align:right;overflow-y:auto;padding:0 6px;margin:12px 0}
-.about-content h3{color:var(--green);font-size:16px;margin:16px 0 6px}
-.about-content p,.about-content li{color:#ccc;font-size:14px;line-height:1.8;margin-bottom:6px}
-.about-content ul{padding-right:18px;margin-bottom:12px}
-.about-content strong{color:#fff}
-.list{display:flex;flex-direction:column;gap:8px;margin-top:12px;text-align:right}
-.row{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.row .who{font-weight:700;font-size:15px}
-.row .meta{color:var(--muted);font-size:12px;margin-top:2px}
-.del{background:transparent;color:#c96060;font-size:13px;text-decoration:underline;padding:4px}
-.count{color:var(--muted);font-size:13px;margin-top:10px}
-.badge{display:inline-block;background:rgba(49,127,69,.18);color:#7bd08f;border:1px solid #2f6b3f;border-radius:20px;padding:2px 10px;font-size:12px;margin-right:6px}
-.card-prev{margin:16px auto;width:100%;max-width:320px;background:linear-gradient(160deg,#0f2417,#0a0a0a);border:2px solid var(--green);border-radius:16px;padding:20px;text-align:center}
-.card-prev .logo-sm{width:70px;margin-bottom:8px}
-.card-prev .nm{font-size:20px;font-weight:900;margin-bottom:2px}
-.card-prev .tm{color:#7bd08f;font-size:13px;margin-bottom:10px;font-family:'Montserrat',sans-serif}
-.card-prev .stats{display:flex;justify-content:space-around;margin-top:10px;border-top:1px solid #234;padding-top:10px}
-.card-prev .stats div{font-size:12px;color:var(--muted)}
-.card-prev .stats b{display:block;color:#fff;font-size:17px;margin-top:2px}
-.note{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.7}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aseel Esports | نادي أصيل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id='screen-home' class='screen active'>
-  <img src='logopng.png' alt='Aseel Esports Logo' class='logo'>
-  <h1>نادي أصيل للرياضات الإلكترونية</h1>
-  <p class='en'>ASEEL ESPORTS CLUB</p>
-  <button class='btn' onclick="go('screen-activities')">قدّم الآن | Apply Now</button>
-  <button class='btn2' onclick="go('screen-players')">لوحة اللاعبين | Players</button>
-  <button class='btn2' onclick="go('screen-booking')">احجز موعد تجربة | Book a Trial</button>
-  <button class='btn2' onclick="go('screen-card')">بطاقة لاعب | Player Card</button>
-  <button class='btn2' onclick="go('screen-about')">عن النادي | About the Club</button>
-  <div class='contact'>
-    <span class='contact-label'>تواصل معنا | Contact us</span>
-    <a class='social' href='https://instagram.com/aseel_ec' target='_blank' rel='noopener'>Instagram: @aseel_ec</a>
-  </div>
-</div>
+    <!-- الشاشة 1: الرئيسية -->
+    <div id="screen-home" class="screen active">
+        <img src="logopng.png" alt="Aseel Esports Logo" class="logo">
+        <h1>مرحباً بك في الموقع الإلكتروني الرسمي<br>لنادي أصيل للرياضات الإلكترونية</h1>
+        <p class="english-text">Welcome to Aseel Esports Club Official Website</p>
+        <button class="btn-main" onclick="navigateTo('screen-activities')">قدّم الآن | Apply Now</button>
+        <button class="btn-secondary" onclick="navigateTo('screen-about')">عن النادي | About the Club</button>
+        <div class="contact">
+            <span class="contact-label">تواصل معنا | Contact us</span>
+            <a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a>
+        </div>
+    </div>
 
-<div id='screen-activities' class='screen'>
-  <h2>أي نشاط تريد الانضمام إليه؟</h2>
-  <p class='en'>Which activity do you want to join?</p>
-  <div class='group'>
-    <button class='btn-game' onclick="go('screen-efootball')"><span>eFootball</span><small>انضم لفريق كرة القدم</small></button>
-    <button class='btn-game' onclick="go('screen-chess')"><span>Chess</span><small>انضم لفريق الشطرنج</small></button>
-    <button class='btn-game' onclick="go('screen-mlbb')"><span>Mobile Legends</span><small>انضم لفريق موبايل ليجندز</small></button>
-  </div>
-  <button class='back' onclick="go('screen-home')">رجوع</button>
-</div>
+    <!-- الشاشة 2: اختيار النشاط -->
+    <div id="screen-activities" class="screen">
+        <h2>أي نشاط تريد الانضمام إليه؟</h2>
+        <p class="english-text">Which activity do you want to join?</p>
+        <div class="buttons-group">
+            <button class="btn-game" onclick="navigateTo('screen-efootball')">
+                <span>eFootball</span>
+                <small>انضم لفريق كرة القدم</small>
+            </button>
+            <button class="btn-game" onclick="navigateTo('screen-chess')">
+                <span>Chess</span>
+                <small>انضم لفريق الشطرنج</small>
+            </button>
+            <button class="btn-game" onclick="navigateTo('screen-mlbb')">
+                <span>Mobile Legends</span>
+                <small>انضم لفريق موبايل ليجندز</small>
+            </button>
+        </div>
+        <button class="btn-back" onclick="navigateTo('screen-home')">رجوع</button>
+    </div>
 
-<div id='screen-efootball' class='screen'>
-  <h2>استمارة الانضمام - eFootball</h2>
-  <form id='form-efootball'>
-    <label>الاسم الثلاثي:</label><input type='text' name='name' required placeholder='اكتب اسمك الثلاثي'>
-    <label>العمر:</label><input type='number' name='age' required placeholder='مثال: 20'>
-    <label>الجنسية:</label><input type='text' name='nationality' required placeholder='مثال: سوداني'>
-    <label>رقم قوة فريق الأحلام:</label><input type='number' name='team_strength' required placeholder='مثال: 3200'>
-    <label>كم عام قضيت في eFootball:</label><input type='text' name='experience_years' required placeholder='مثال: 3 سنوات'>
-    <label>طريقة تواصل (واتساب دولي أو تيليجرام):</label><input type='text' name='contact' required placeholder='مثال: +249... أو @username'>
-    <button type='submit' class='btn'>إرسال الطلب</button>
-  </form>
-  <button class='back' onclick="go('screen-activities')">رجوع</button>
-</div>
+    <!-- الشاشة 3: استمارة eFootball -->
+    <div id="screen-efootball" class="screen">
+        <h2>استمارة الانضمام - eFootball</h2>
+        <form id="form-efootball">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" name="name" required placeholder="اكتب اسمك الثلاثي">
+            
+            <label>العمر:</label>
+            <input type="number" name="age" required placeholder="مثال: 20">
+            
+            <label>الجنسية:</label>
+            <input type="text" name="nationality" required placeholder="مثال: سوداني">
 
-<div id='screen-chess' class='screen'>
-  <h2>استمارة الانضمام - Chess</h2>
-  <form id='form-chess'>
-    <label>الاسم الثلاثي:</label><input type='text' name='name' required placeholder='اكتب اسمك الثلاثي'>
-    <label>العمر:</label><input type='number' name='age' required placeholder='مثال: 20'>
-    <label>الجنسية:</label><input type='text' name='nationality' required placeholder='مثال: سوداني'>
-    <label>تقييمك على chess.com أو lichess:</label><input type='text' name='rating' required placeholder='مثال: 1500 ELO'>
-    <label>طريقة تواصل:</label><input type='text' name='contact' required placeholder='مثال: +249... أو @username'>
-    <button type='submit' class='btn'>إرسال الطلب</button>
-  </form>
-  <button class='back' onclick="go('screen-activities')">رجوع</button>
-</div>
+            <label>رقم قوة فريق الأحلام:</label>
+            <input type="number" name="team_strength" required placeholder="مثال: 3200">
+            
+            <label>كم عام قضيت في لعبة eFootball:</label>
+            <input type="text" name="experience_years" required placeholder="مثال: 3 سنوات">
+            
+            <label>طريقة تواصل (واتساب دولي أو تيليجرام):</label>
+            <input type="text" name="contact" required placeholder="مثال: +966... أو @username">
+            
+            <button type="submit" class="btn-submit">إرسال الطلب</button>
+        </form>
+        <button class="btn-back" onclick="navigateTo('screen-activities')">رجوع</button>
+    </div>
 
-<div id='screen-mlbb' class='screen'>
-  <h2>استمارة الانضمام - MLBB</h2>
-  <form id='form-mlbb'>
-    <label>الاسم الثلاثي:</label><input type='text' name='name' required placeholder='اكتب اسمك الثلاثي'>
-    <label>العمر:</label><input type='number' name='age' required placeholder='مثال: 20'>
-    <label>الجنسية:</label><input type='text' name='nationality' required placeholder='مثال: سوداني'>
-    <label>الـ ID في اللعبة:</label><input type='text' name='game_id' required placeholder='مثال: 12345678 (1234)'>
-    <label>أعلى رانك وصلت له:</label><input type='text' name='highest_rank' required placeholder='مثال: Mythic Glory'>
-    <label>مركزك في اللعبة:</label>
-    <select name='role' required><option value='' disabled selected>اختر مركزك...</option><option>Jungler</option><option>Roamer</option><option>GOLD</option><option>EXP</option><option>MID</option></select>
-    <label>طريقة تواصل:</label><input type='text' name='contact' required placeholder='مثال: +249... أو @username'>
-    <button type='submit' class='btn'>إرسال الطلب</button>
-  </form>
-  <button class='back' onclick="go('screen-activities')">رجوع</button>
-</div>
+    <!-- الشاشة 4: استمارة الشطرنج -->
+    <div id="screen-chess" class="screen">
+        <h2>استمارة الانضمام - Chess</h2>
+        <form id="form-chess">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" name="name" required placeholder="اكتب اسمك الثلاثي">
+            
+            <label>العمر:</label>
+            <input type="number" name="age" required placeholder="مثال: 20">
+            
+            <label>الجنسية:</label>
+            <input type="text" name="nationality" required placeholder="مثال: سوداني">
 
-<div id='screen-success' class='screen'>
-  <div class='ok'>✓</div>
-  <h2>شكراً لك!</h2>
-  <p>وصل طلبك، وسنتواصل معك عبر وسيلة التواصل التي كتبتها.</p>
-  <div class='contact'>
-    <span class='contact-label'>تابعنا | Follow us</span>
-    <a class='social' href='https://instagram.com/aseel_ec' target='_blank' rel='noopener'>Instagram: @aseel_ec</a>
-  </div>
-  <button class='btn' style='margin-top:24px' onclick="go('screen-home')">العودة للرئيسية</button>
-</div>
+            <label>تقييمك على chess.com أو lichess:</label>
+            <input type="text" name="rating" required placeholder="مثال: 1500 ELO">
+            
+            <label>طريقة تواصل (واتساب دولي أو تيليجرام):</label>
+            <input type="text" name="contact" required placeholder="مثال: +966... أو @username">
+            
+            <button type="submit" class="btn-submit">إرسال الطلب</button>
+        </form>
+        <button class="btn-back" onclick="navigateTo('screen-activities')">رجوع</button>
+    </div>
 
-<div id='screen-players' class='screen'>
-  <h2>لوحة اللاعبين</h2>
-  <p class='en'>Players Board</p>
-  <form id='form-player'>
-    <label>اسم اللاعب:</label><input type='text' name='name' required placeholder='الاسم الثلاثي'>
-    <label>الفريق:</label>
-    <select name='team' required><option>eFootball</option><option>Chess</option><option>MLBB</option></select>
-    <label>المركز / التخصص:</label><input type='text' name='position' placeholder='مثال: مهاجم، Jungler، بليتز'>
-    <label>التقييم أو الرقم:</label><input type='text' name='rating' placeholder='مثال: 3200 أو 1500 ELO'>
-    <button type='submit' class='btn'>أضف اللاعب</button>
-  </form>
-  <div class='list' id='players-list'></div>
-  <p class='count' id='players-count'></p>
-  <button class='btn2' onclick='exportPlayers()'>تصدير القائمة (احتياطي)</button>
-  <button class='back' onclick="go('screen-home')">رجوع</button>
-</div>
+    <!-- الشاشة 5: استمارة Mobile Legends -->
+    <div id="screen-mlbb" class="screen">
+        <h2>استمارة الانضمام - MLBB</h2>
+        <form id="form-mlbb">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" name="name" required placeholder="اكتب اسمك الثلاثي">
+            
+            <label>العمر:</label>
+            <input type="number" name="age" required placeholder="مثال: 20">
+            
+            <label>الجنسية:</label>
+            <input type="text" name="nationality" required placeholder="مثال: سوداني">
+            
+            <label>الـ ID في اللعبة:</label>
+            <input type="text" name="game_id" required placeholder="مثال: 12345678 (1234)">
+            
+            <label>أعلى رانك وصلت له:</label>
+            <input type="text" name="highest_rank" required placeholder="مثال: Mythic Glory">
+            
+            <label>مركزك في اللعبة:</label>
+            <select name="role" required>
+                <option value="" disabled selected>اختر مركزك...</option>
+                <option value="Jungler">Jungler</option>
+                <option value="Roamer">Roamer</option>
+                <option value="GOLD">GOLD</option>
+                <option value="EXP">EXP</option>
+                <option value="MID">MID</option>
+            </select>
+            
+            <label>طريقة تواصل (واتساب دولي أو تيليجرام):</label>
+            <input type="text" name="contact" required placeholder="مثال: +966... أو @username">
+            
+            <button type="submit" class="btn-submit">إرسال الطلب</button>
+        </form>
+        <button class="btn-back" onclick="navigateTo('screen-activities')">رجوع</button>
+    </div>
 
-<div id='screen-booking' class='screen'>
-  <h2>احجز موعد تجربة</h2>
-  <p class='en'>Book a Trial</p>
-  <form id='form-booking'>
-    <label>الاسم الثلاثي:</label><input type='text' name='name' required placeholder='اكتب اسمك الثلاثي'>
-    <label>الفريق:</label>
-    <select name='team' required><option>eFootball</option><option>Chess</option><option>MLBB</option></select>
-    <label>طريقة تواصل:</label><input type='text' name='contact' required placeholder='واتساب دولي أو تيليجرام'>
-    <label>التاريخ:</label><input type='date' name='date' required>
-    <label>الوقت:</label>
-    <select name='time' required><option value=''>اختر الوقت</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select>
-    <button type='submit' class='btn'>إرسال الحجز</button>
-  </form>
-  <div id='booking-confirm' style='display:none;margin-top:16px'>
-    <p class='en' style='margin-bottom:8px'>تم حفظ موعدك</p>
-    <button class='btn' onclick='downloadICS()'>أضف الموعد للتقويم</button>
-  </div>
-  <button class='back' onclick="go('screen-home')">رجوع</button>
-</div>
+    <!-- الشاشة 6: صفحة الشكر -->
+    <div id="screen-success" class="screen">
+        <div class="success-icon">✓</div>
+        <h2>شكراً لك!</h2>
+        <p>سنكون سعداء إذا نجح انضمامك إلينا.</p>
+        <div class="contact">
+            <span class="contact-label">تابعنا | Follow us</span>
+            <a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a>
+        </div>
+        <button class="btn-main" style="margin-top: 30px;" onclick="navigateTo('screen-about')">عن النادي</button>
+        <button class="btn-back" onclick="navigateTo('screen-home')">العودة للرئيسية</button>
+    </div>
 
-<div id='screen-card' class='screen'>
-  <h2>بطاقة اللاعب</h2>
-  <p class='en'>Player Card</p>
-  <form id='form-card'>
-    <label>الاسم:</label><input type='text' name='name' required placeholder='اسم اللاعب'>
-    <label>الفريق:</label>
-    <select name='team' required><option>eFootball</option><option>Chess</option><option>MLBB</option></select>
-    <label>المركز:</label><input type='text' name='position' placeholder='مهاجم / Jungler / بليتز'>
-    <label>التقييم:</label><input type='text' name='rating' placeholder='3200'>
-    <button type='submit' class='btn'>أنشئ البطاقة</button>
-  </form>
-  <div id='card-prev'></div>
-  <button class='btn2' id='card-dl' style='display:none' onclick='downloadCard()'>نزّل البطاقة كصورة</button>
-  <p class='note'>البطاقة تطلع صورة تنفع للنشر في انستقرام أو إرسالها في واتساب.</p>
-  <button class='back' onclick="go('screen-home')">رجوع</button>
-</div>
+    <!-- الشاشة 7: عن النادي -->
+    <div id="screen-about" class="screen about-screen">
+        <h2>عن نادي أصيل للرياضات الإلكترونية</h2>
+        <p class="english-text">ASEEL Esports Club (ASEEL EC)</p>
+        <div class="about-content">
+            <h3>من نحن؟</h3>
+            <p>نادي أصيل للرياضات الإلكترونية (ASEEL EC) هو نادٍ متخصص في مجال الرياضات الإلكترونية، تأسس في 23 نوفمبر 2026 على يد همام علي حماد بله، انطلاقاً من رؤية تهدف إلى بناء كيان رياضي إلكتروني يجمع بين الشغف والمنافسة والاحترافية.</p>
+            <p>يبدأ النادي رحلته من خلال رياضتي الشطرنج وكرة القدم الإلكترونية (eFootball)، واضعاً نصب عينيه التوسع مستقبلاً ليشمل المزيد من الألعاب والرياضات الإلكترونية، بما يتماشى مع تطور هذا المجال واتساع مجتمعه حول العالم.</p>
+            <h3>رؤيتنا</h3>
+            <p>أن يصبح نادي أصيل أحد الأسماء الرائدة في عالم الرياضات الإلكترونية، وأن يبني حضوراً تنافسياً مميزاً، ويقدم نموذجاً يحتذى به في الإدارة والتطوير والاحترافية.</p>
+            <h3>رسالتنا</h3>
+            <p>توفير بيئة رياضية إلكترونية محفزة تجمع المواهب واللاعبين، وتدعم تطورهم، وتمنحهم الفرصة للمنافسة وإبراز قدراتهم، مع ترسيخ ثقافة التنافس النزيه والعمل الجماعي.</p>
+            <h3>أهدافنا</h3>
+            <ul>
+                <li>تحقيق الريادة والتميز في مجال الرياضات الإلكترونية.</li>
+                <li>بناء فرق تنافسية قادرة على المشاركة وتحقيق الإنجازات في البطولات.</li>
+                <li>اكتشاف المواهب الشابة وتطوير قدراتها.</li>
+                <li>توسيع نطاق أنشطة النادي لتشمل مختلف الألعاب الإلكترونية.</li>
+                <li>بناء مجتمع رياضي إلكتروني متفاعل يجمع اللاعبين والمشجعين.</li>
+                <li>تعزيز ثقافة الاحترافية والانضباط والروح الرياضية.</li>
+                <li>بناء شراكات وعلاقات استراتيجية مع الجهات الفاعلة في صناعة الرياضات الإلكترونية.</li>
+            </ul>
+            <h3>قيمنا</h3>
+            <p>نؤمن بأن النجاح لا يتحقق بالموهبة وحدها، بل يقوم على مجموعة من القيم التي تشكل أساس هويتنا:</p>
+            <ul>
+                <li><strong>الطموح:</strong> نسعى دائماً إلى تحقيق الأفضل وتجاوز التوقعات.</li>
+                <li><strong>الاحترافية:</strong> نلتزم بمعايير الجدية والانضباط في جميع أنشطتنا.</li>
+                <li><strong>الروح الرياضية:</strong> نحترم المنافسين ونؤمن بالتنافس النزيه.</li>
+                <li><strong>التطور:</strong> نؤمن بالتعلم المستمر ومواكبة تطورات عالم الألعاب.</li>
+                <li><strong>العمل الجماعي:</strong> نرى أن الإنجازات الكبرى تبدأ بفريق متماسك.</li>
+            </ul>
+            <h3>طموح بلا حدود</h3>
+            <p>في أصيل، نؤمن بأن الرياضات الإلكترونية أكثر من مجرد ألعاب؛ إنها مساحة للتنافس والإبداع وبناء العلاقات وصناعة الإنجازات.</p>
+            <p>نبدأ اليوم بخطواتنا الأولى، لكن طموحنا يتجاوز حدود البداية. نسعى إلى بناء نادٍ قادر على التطور والاستمرار وترك بصمة حقيقية في عالم الرياضات الإلكترونية.</p>
+            <h3>تواصل معنا</h3>
+            <p><a class="social-link" href="https://instagram.com/aseel_ec" target="_blank" rel="noopener">Instagram: @aseel_ec</a></p>
+        </div>
+        <button class="btn-back" style="margin-top: 20px;" onclick="navigateTo('screen-home')">رجوع</button>
+    </div>
 
-<div id='screen-about' class='screen about-screen'>
-  <h2>عن نادي أصيل</h2>
-  <p class='en'>ASEEL Esports Club (ASEEL EC)</p>
-  <div class='about-content'>
-    <h3>من نحن؟</h3>
-    <p>نادي أصيل للرياضات الإلكترونية (ASEEL EC) نادٍ متخصص في الرياضات الإلكترونية، تأسس في 23 نوفمبر 2026 على يد همام علي حماد بله، برؤية تهدف إلى بناء كيان رياضي إلكتروني يجمع الشغف والمنافسة والاحترافية.</p>
-    <p>يبدأ النادي رحلته برياضتي الشطرنج وكرة القدم الإلكترونية (eFootball)، ثم أضاف Mobile Legends، مع خطة للتوسع مستقبلاً.</p>
-    <h3>رؤيتنا</h3>
-    <p>أن يصبح نادي أصيل أحد الأسماء الرائدة في عالم الرياضات الإلكترونية، ويقدم نموذجاً يحتذى به في الإدارة والتطوير والاحترافية.</p>
-    <h3>رسالتنا</h3>
-    <p>توفير بيئة رياضية إلكترونية محفزة تجمع المواهب وتدعم تطورها، مع ترسيخ ثقافة التنافس النزيه والعمل الجماعي.</p>
-    <h3>أهدافنا</h3>
-    <ul>
-      <li>بناء فرق تنافسية تنافس في البطولات.</li>
-      <li>اكتشاف المواهب الشابة وتطوير قدراتها.</li>
-      <li>توسيع أنشطة النادي لتشمل ألعاب أخرى.</li>
-      <li>بناء مجتمع متفاعل يجمع اللاعبين والمشجعين.</li>
-    </ul>
-    <h3>قيمنا</h3>
-    <ul>
-      <li><strong>الطموح:</strong> نسعى دائماً للأفضل.</li>
-      <li><strong>الاحترافية:</strong> التزام بالجدية والانضباط.</li>
-      <li><strong>الروح الرياضية:</strong> احترام المنافس والتنافس النزيه.</li>
-      <li><strong>العمل الجماعي:</strong> الإنجازات الكبرى تبدأ بفريق متماسك.</li>
-    </ul>
-    <h3>تواصل معنا</h3>
-    <p><a class='social' href='https://instagram.com/aseel_ec' target='_blank' rel='noopener'>Instagram: @aseel_ec</a></p>
-  </div>
-  <button class='back' onclick="go('screen-home')">رجوع</button>
-</div>
-
-<script>
-var FORMSPREE = 'https://formspree.io/f/xljbonwo';
-function go(id){
-  document.querySelectorAll('.screen').forEach(function(s){s.style.display='none';s.classList.remove('active');});
-  var t=document.getElementById(id);
-  if(t){t.style.display=(id==='screen-about')?'flex':'block';t.classList.add('active');}
-  window.scrollTo(0,0);
-}
-function sendForm(form,btn,onDone){
-  var original=btn.innerText;
-  btn.innerText='جاري الإرسال...';btn.disabled=true;
-  fetch(FORMSPREE,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-   .then(function(r){ if(r.ok){form.reset(); onDone();} else {alert('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');} })
-   .catch(function(){alert('تعذر الاتصال بالشبكة، تأكد من الإنترنت.');})
-   .finally(function(){btn.innerText=original;btn.disabled=false;});
-}
-
-/* الاستمارات الثلاث */
-['form-efootball','form-chess','form-mlbb'].forEach(function(id){
-  var f=document.getElementById(id);
-  if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    sendForm(f,f.querySelector('button[type="submit"]'),function(){go('screen-success');});
-  });
-});
-
-/* لوحة اللاعبين */
-var PKEY='aseel_players';
-function getPlayers(){try{return JSON.parse(localStorage.getItem(PKEY)||'[]');}catch(e){return [];}}
-function setPlayers(a){localStorage.setItem(PKEY,JSON.stringify(a));renderPlayers();}
-function renderPlayers(){
-  var list=document.getElementById('players-list');
-  if(!list)return;
-  var a=getPlayers();
-  list.innerHTML='';
-  if(!a.length){list.innerHTML='<p class=\'count\'>ما في لاعبين بعد. أضف أول لاعب من فوق.</p>';}
-  a.forEach(function(p,i){
-    var d=document.createElement('div');d.className='row';
-    d.innerHTML='<div><div class=\'who\'>'+esc(p.name)+'</div><div class=\'meta\'><span class=\'badge\'>'+esc(p.team)+'</span>'+esc(p.position||'')+' '+(p.rating?('• '+esc(p.rating)):'')+'</div></div><button class=\'del\'>حذف</button>';
-    d.querySelector('.del').addEventListener('click',function(){
-      var arr=getPlayers();arr.splice(i,1);setPlayers(arr);
-    });
-    list.appendChild(d);
-  });
-  var c=document.getElementById('players-count');
-  if(c)c.innerText='الإجمالي: '+a.length+' لاعب';
-}
-function esc(s){return String(s||'').replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
-document.getElementById('form-player').addEventListener('submit',function(e){
-  e.preventDefault();
-  var fd=new FormData(e.target);
-  var arr=getPlayers();
-  arr.push({name:fd.get('name'),team:fd.get('team'),position:fd.get('position'),rating:fd.get('rating')});
-  setPlayers(arr);e.target.reset();
-});
-function exportPlayers(){
-  var blob=new Blob([JSON.stringify(getPlayers(),null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aseel-players.json';a.click();
-}
-
-/* حجز موعد */
-var lastBooking=null;
-document.getElementById('form-booking').addEventListener('submit',function(e){
-  e.preventDefault();
-  var f=e.target,fd=new FormData(f);
-  lastBooking={name:fd.get('name'),team:fd.get('team'),contact:fd.get('contact'),date:fd.get('date'),time:fd.get('time')};
-  var extra=new FormData();
-  Object.keys(lastBooking).forEach(function(k){extra.append(k,lastBooking[k]);});
-  extra.append('_subject','حجز موعد تجربة - أصيل');
-  fetch(FORMSPREE,{method:'POST',body:extra,headers:{'Accept':'application/json'}}).catch(function(){});
-  document.getElementById('booking-confirm').style.display='block';
-  alert('تم تسجيل موعدك: '+lastBooking.date+' الساعة '+lastBooking.time);
-});
-function downloadICS(){
-  if(!lastBooking)return;
-  var d=lastBooking.date.replace(/-/g,'');
-  var t=lastBooking.time.replace(':','')+'00';
-  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ASEEL EC//Trial//AR','BEGIN:VEVENT','UID:'+Date.now()+'@aseelec.github.io','DTSTART:'+d+'T'+t,'DTEND:'+d+'T'+t,'SUMMARY:موعد تجربة - نادي أصيل ('+lastBooking.team+')','DESCRIPTION:حجز موعد تجربة للاعب '+lastBooking.name,'END:VEVENT','END:VCALENDAR'];
-  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aseel-trial.ics';a.click();
-}
-
-/* بطاقة اللاعب */
-var lastCard=null;
-document.getElementById('form-card').addEventListener('submit',function(e){
-  e.preventDefault();
-  var fd=new FormData(e.target);
-  lastCard={name:fd.get('name'),team:fd.get('team'),position:fd.get('position')||'-',rating:fd.get('rating')||'-'};
-  document.getElementById('card-prev').innerHTML='<div class=\'card-prev\'>'+
-    '<img src=\'logopng.png\' class=\'logo-sm\' alt=\'logo\'>'+
-    '<div class=\'nm\'>'+esc(lastCard.name)+'</div>'+
-    '<div class=\'tm\'>'+esc(lastCard.team)+'</div>'+
-    '<div class=\'stats\'><div>المركز<b>'+esc(lastCard.position)+'</b></div><div>التقييم<b>'+esc(lastCard.rating)+'</b></div></div>'+
-    '<div class=\'tm\' style=\'margin-top:12px;font-size:11px\'>ASEEL ESPORTS CLUB</div></div>';
-  document.getElementById('card-dl').style.display='block';
-});
-function downloadCard(){
-  if(!lastCard)return;
-  var c=document.createElement('canvas');c.width=800;c.height=1000;
-  var x=c.getContext('2d');
-  var g=x.createLinearGradient(0,0,800,1000);g.addColorStop(0,'#0f2417');g.addColorStop(1,'#0a0a0a');
-  x.fillStyle=g;x.fillRect(0,0,800,1000);
-  x.strokeStyle='#317F45';x.lineWidth=10;x.strokeRect(15,15,770,970);
-  x.fillStyle='#317F45';x.fillRect(15,15,770,10);
-  x.textAlign='center';x.fillStyle='#ffffff';
-  x.font='bold 54px Cairo, sans-serif';x.fillText(lastCard.name,400,420);
-  x.fillStyle='#7bd08f';x.font='28px Cairo, sans-serif';x.fillText(lastCard.team,400,480);
-  x.fillStyle='#a0a0a0';x.font='24px Cairo, sans-serif';
-  x.fillText('المركز: '+lastCard.position,400,600);
-  x.fillText('التقييم: '+lastCard.rating,400,660);
-  x.fillStyle='#317F45';x.font='bold 26px Cairo, sans-serif';x.fillText('ASEEL ESPORTS CLUB',400,880);
-  var img=new Image();
-  img.onload=function(){x.drawImage(img,330,150,140,140);finish();};
-  img.onerror=finish;
-  img.src='logopng.png';
-  function finish(){
-    c.toBlob(function(b){
-      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aseel-card-'+Date.now()+'.png';a.click();
-    });
-  }
-}
-
-renderPlayers();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
