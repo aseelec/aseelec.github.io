@@ -101,6 +101,53 @@ button {
     transform: translateY(-2px);
 }
 
+/* زر ثانوي: عن النادي */
+.btn-secondary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background-color: transparent;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid #333;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary-green);
+    background-color: #1f2a22;
+    transform: translateY(-2px);
+}
+
+/* قسم التواصل */
+.contact {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-label {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.social-link {
+    color: var(--primary-green);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    word-break: break-all;
+}
+
+.social-link:hover {
+    color: #4fae66;
+    text-decoration: underline;
+}
+
 .buttons-group {
     display: flex;
     flex-direction: column;
